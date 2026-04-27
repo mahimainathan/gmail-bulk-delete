@@ -1,0 +1,12 @@
+services:
+  gmail-cleaner:
+    build: .
+    container_name: gmail-bulk-delete
+    volumes:
+      - ./credentials:/app/credentials
+      - ./emails.txt:/app/emails.txt
+    environment:
+      - CATEGORY=
+      - AUTO_CONFIRM=false
+    stdin_open: true
+    tty: true
